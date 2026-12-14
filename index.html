@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elsewhere — Less Planning. More Living. | Investor Pitch & Product Demo</title>
+  <title>Elsewhere — Less Planning. More Living.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,20 +17,19 @@
             display: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            midnight: '#090D16',
-            slatecard: '#111827',
-            tealvibrant: '#10B981',
-            electriccyan: '#06B6D4',
-            sunsetcoral: '#F97316',
+            midnight: '#070A19',
+            cardbg: '#0F142B',
+            brandviolet: '#8B5CF6',
+            brandamber: '#F59E0B',
+            brandrose: '#FB7185',
           },
           animation: {
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             'float': 'float 6s ease-in-out infinite',
           },
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
+              '50%': { transform: 'translateY(-8px)' },
             }
           }
         }
@@ -39,33 +38,34 @@
   </script>
   <style>
     body {
-      background-color: #090D16;
+      background-color: #070A19;
       color: #F8FAFC;
       overflow-x: hidden;
     }
     .glass-panel {
-      background: rgba(17, 24, 39, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 20, 43, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
     .glass-card-hover {
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .glass-card-hover:hover {
       transform: translateY(-4px);
-      border-color: rgba(16, 185, 129, 0.35);
-      box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.15);
+      border-color: rgba(139, 92, 246, 0.42);
+      box-shadow: 0 22px 45px -15px rgba(139, 92, 246, 0.22);
     }
     .gradient-text {
-      background: linear-gradient(135deg, #34D399 0%, #22D3EE 55%, #FB923C 100%);
+      background: linear-gradient(135deg, #C084FC 0%, #FB7185 52%, #FBBF24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero-glow {
-      background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
-                  radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
-                  radial-gradient(circle at 50% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 50%);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 82% 18%, rgba(251, 113, 133, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 52% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 52%);
     }
     /* Custom Range Slider */
     input[type=range] {
@@ -82,66 +82,104 @@
       height: 20px;
       width: 20px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #10B981, #06B6D4);
+      background: linear-gradient(135deg, #A855F7, #F59E0B);
       cursor: pointer;
       margin-top: -7px;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
-      border: 2px solid #090D16;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+      border: 2px solid #070A19;
     }
-    .route-line {
-      background: linear-gradient(90deg, #10B981, #06B6D4, #F97316);
+    .sunset-bar {
+      background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 52%, #F59E0B 100%);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
 
-  <!-- Toast Notification Banner (No alert() used) -->
+  <!-- Toast Notification Container (No alert() used) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Navigation Header -->
   <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Brand Logo Icon + Elsewhere Wordmark ONLY (No Seed Pitch badge) -->
       <a href="#" class="flex items-center gap-3 group">
-        <!-- Custom Elsewhere Brand Logo (Dark Navy Rounded Square, Golden Compass Star & Dotted Flight Path) -->
-        <div class="w-10 h-10 rounded-xl bg-[#0F2342] border border-white/15 flex items-center justify-center shadow-lg shadow-slate-950/50 group-hover:scale-105 transition overflow-hidden shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Elsewhere Logo">
-            <rect width="100" height="100" rx="22" fill="#0F2342"/>
-            <!-- Curved Dotted Flight Orbit -->
-            <path d="M22 72C16 52 28 28 50 22C61 19 72 21 80 26" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 6.5" opacity="0.92"/>
-            <path d="M79 44C82 59 73 76 56 81C44 84 32 81 25 75" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 6.5" opacity="0.92"/>
-            <!-- Airplane Silhouette at Top-Right -->
-            <g transform="translate(83, 29) rotate(42)">
-              <path d="M0 -8L2.2 -2.2L8.5 0.5L8.5 2.4L2.2 1.2L2.2 5.8L4.5 7.4L4.5 8.8L0 7.7L-4.5 8.8L-4.5 7.4L-2.2 5.8L-2.2 1.2L-8.5 2.4L-8.5 0.5L-2.2 -2.2L0 -8Z" fill="#F8FAFC"/>
+        <div class="w-10 h-10 rounded-xl shadow-lg shadow-violet-950/70 group-hover:scale-105 transition overflow-hidden shrink-0 border border-white/15 relative bg-[#111338]">
+          <!-- High-Precision SVG matching uploaded logo.png (Purple-to-Sunset Map Pin + Mountain Sunrise Road) -->
+          <svg class="w-full h-full block" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Elsewhere Logo">
+            <defs>
+              <linearGradient id="logoCardBg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E2563"/>
+                <stop offset="50%" stop-color="#151542"/>
+                <stop offset="100%" stop-color="#2A164F"/>
+              </linearGradient>
+              <radialGradient id="logoAmbientGlow" cx="60" cy="48" r="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A855F7" stop-opacity="0.45"/>
+                <stop offset="65%" stop-color="#4F46E5" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#0F1033" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pinBodyGrad" x1="60" y1="20" x2="60" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9D6BFF"/>
+                <stop offset="48%" stop-color="#C084FC"/>
+                <stop offset="78%" stop-color="#FB923C"/>
+                <stop offset="100%" stop-color="#FDE047"/>
+              </linearGradient>
+              <linearGradient id="portalSkyGrad" x1="60" y1="40" x2="60" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366F1"/>
+                <stop offset="42%" stop-color="#C084FC"/>
+                <stop offset="76%" stop-color="#FDBA74"/>
+                <stop offset="100%" stop-color="#FEF08A"/>
+              </linearGradient>
+              <linearGradient id="windingRoadGrad" x1="60" y1="68" x2="46" y2="106" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF9C3"/>
+                <stop offset="45%" stop-color="#FDBA74"/>
+                <stop offset="100%" stop-color="#9333EA" stop-opacity="0.7"/>
+              </linearGradient>
+              <clipPath id="cardClip">
+                <rect width="120" height="120" rx="26"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#cardClip)">
+              <rect width="120" height="120" fill="url(#logoCardBg)"/>
+              <rect width="120" height="120" fill="url(#logoAmbientGlow)"/>
+              <!-- Dark foreground hill silhouette at bottom -->
+              <path d="M0 94C22 86 38 89 52 93L44 120H0V94Z" fill="#0E1033"/>
+              <path d="M68 88C84 82 102 84 120 92V120H54L68 88Z" fill="#13113A"/>
+              <!-- Outer Glowing Map Pin Silhouette -->
+              <path d="M60 20C40.67 20 25 35.4 25 54.4C25 72.8 46.5 87.2 57.5 93.4C59.05 94.28 60.95 94.28 62.5 93.4C73.5 87.2 95 72.8 95 54.4C95 35.4 79.33 20 60 20Z" fill="url(#pinBodyGrad)"/>
+              <!-- Inner Archway Depth Shadow -->
+              <path d="M44 84V56C44 47.16 51.16 40 60 40C68.84 40 76 47.16 76 56V84C70 88.2 64.2 91.6 60 93.8C55.8 91.6 50 88.2 44 84Z" fill="#2E1A5E"/>
+              <!-- Scenic Sunrise Portal Inside Arch -->
+              <path d="M48 85.5V58C48 51.37 53.37 46 60 46C66.63 46 72 51.37 72 58V85.5C67.5 88.8 63.1 91.4 60 93C56.9 91.4 52.5 88.8 48 85.5Z" fill="url(#portalSkyGrad)"/>
+              <!-- Sun Disc & Distant Mountain Ridges -->
+              <circle cx="60" cy="64" r="5.5" fill="#FEF9C3"/>
+              <path d="M48 67C52 64 56 65.5 60 64C64 62.5 68 64.5 72 66.5V74H48V67Z" fill="#A855F7" opacity="0.55"/>
+              <path d="M48 70.5C53 68.5 57.5 70 62 68.5C66 67.2 69 69 72 70.2V78H48V70.5Z" fill="#581C87" opacity="0.72"/>
+              <!-- Winding Sunlit Path Emerging From Portal -->
+              <path d="M58.5 72C60.5 73.5 62.5 75.5 61 78C59.5 80.5 53 82.5 53.5 86.5C54 90.5 63 93.5 60 99C57.5 103.5 44 106 34 107L26 98C36 95 47 92.5 48.5 88C50 83.5 45.5 81.5 48.5 78C51 75 56 73.5 58.5 72Z" fill="url(#windingRoadGrad)"/>
+              <!-- Subtle Glass Border Highlight -->
+              <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="25.25" stroke="white" stroke-opacity="0.22" stroke-width="1.5"/>
             </g>
-            <!-- Central Golden-Yellow 4-Point Compass Star -->
-            <path d="M50 26L56.5 43.5L74 50L56.5 56.5L50 74L43.5 56.5L26 50L43.5 43.5L50 26Z" fill="#F5B841"/>
-            <!-- Subtle Inner Compass Facet Highlight -->
-            <path d="M50 26L56.5 43.5L50 50V26Z" fill="#FCD34D"/>
-            <path d="M74 50L56.5 56.5L50 50H74Z" fill="#D97706" opacity="0.45"/>
-            <path d="M50 74L43.5 56.5L50 50V74Z" fill="#D97706" opacity="0.45"/>
-            <circle cx="50" cy="50" r="2.6" fill="#0F2342"/>
           </svg>
         </div>
         <span class="font-display font-extrabold text-xl tracking-tight text-white">Elsewhere</span>
       </a>
 
+      <!-- Center Navigation Links -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#problem-solution" class="hover:text-white transition">Problem & Solution</a>
-        <a href="#simulator" class="hover:text-emerald-400 transition flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          Live Trip Simulator
+        <a href="#simulator" class="hover:text-violet-300 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          Interactive Simulator
         </a>
         <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
-        <a href="#market" class="hover:text-white transition">Market & Audience</a>
+        <a href="#market" class="hover:text-white transition">Target Market</a>
         <a href="#competition" class="hover:text-white transition">Competition</a>
       </nav>
 
+      <!-- Right CTA -->
       <div class="flex items-center gap-3">
-        <a href="#investor-cta" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/10 transition">
-          Investor Deck
-        </a>
-        <a href="#simulator" class="hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/25 transition">
-          Try Demo
+        <a href="#investor-cta" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 hover:opacity-95 text-white shadow-lg shadow-violet-500/25 transition">
+          View Investment Pitch
         </a>
       </div>
     </div>
@@ -154,138 +192,164 @@
         
         <!-- Left Pitch Narrative -->
         <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-semibold text-emerald-300 border border-emerald-500/30">
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold">AI TRAVEL TECH</span>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-semibold text-violet-200 border border-violet-500/35">
+            <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-amber-500 text-white font-bold">AI TRAVEL PLATFORM</span>
             <span>Built for Gen-Z, Erasmus & Budget Explorers</span>
           </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
-            Elsewhere — <br/>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+            Elsewhere <br/>
             <span class="gradient-text">Less Planning. More Living.</span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
             What if planning your next adventure was as exciting as the journey itself? 
-            <strong class="text-white font-semibold">Elsewhere</strong> is an AI-powered, personalized multi-destination travel planning platform engineered to make multi-city travel easier, more affordable, and adaptive in real time.
+            <strong class="text-white font-semibold">Elsewhere</strong> is a smart, personalized travel planning platform designed to make multi-destination travel easier, more affordable, and less time-consuming.
           </p>
 
-          <!-- Key Pitch Value Pills -->
+          <!-- Value Proposition Pills -->
           <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1">
-            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              Multi-City Route Optimization
+            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              More Destinations
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              Student Budget Guardrails
+            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Less Planning
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              Adaptive Delay Companion
+            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Smarter Spending
             </span>
           </div>
 
           <!-- Primary CTAs -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
-            <a href="#simulator" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 text-slate-950 hover:opacity-95 shadow-xl shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+            <a href="#simulator" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 text-white hover:opacity-95 shadow-xl shadow-violet-500/25 transition flex items-center justify-center gap-2">
               <span>Try Interactive Trip Simulator</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
             <a href="#investor-cta" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-semibold text-sm sm:text-base glass-panel hover:bg-white/10 text-white border border-white/15 transition flex items-center justify-center gap-2">
-              <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-              <span>View Investor Deck / Pitch</span>
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Request Seed Pitch Deck</span>
             </a>
           </div>
         </div>
 
-        <!-- Right Hero Visual: Interactive Trip Simulation & Travel Experience Score Card -->
+        <!-- Right Hero Card: Interactive Route Preview & Travel Experience Score -->
         <div class="lg:col-span-6">
-          <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-white/15 shadow-2xl relative animate-float">
-            <!-- Top Badge & Live Score -->
-            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-white/15 shadow-2xl relative animate-float">
+            <!-- Header & Route -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
               <div>
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Pre-Trip Simulation Preview
-                </div>
-                <h2 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">Central Europe Student Loop (9 Days)</h2>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-violet-300">Travel Itinerary Simulation</div>
+                <h2 class="font-display text-base sm:text-lg font-bold text-white mt-0.5">Istanbul → Vienna → Prague → Berlin</h2>
               </div>
-
-              <!-- Travel Experience Score Gauge -->
-              <div class="flex items-center gap-3 bg-slate-900/90 px-4 py-2.5 rounded-2xl border border-emerald-500/30 shadow-inner">
-                <div class="text-right">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Experience Score</div>
-                  <div id="hero-score-val" class="font-display text-2xl font-extrabold text-emerald-400">94<span class="text-xs text-slate-400 font-normal">/100</span></div>
-                </div>
-                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-sm">
-                  A+
-                </div>
-              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Multi-Destination Optimized
+              </span>
             </div>
 
-            <!-- Interactive Route Selector Pills inside Hero Card -->
-            <div class="mt-5">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                <span>Click a leg to inspect AI simulation:</span>
-                <span class="text-emerald-400 font-medium">Optimized Transit (-34% cost)</span>
+            <!-- Interactive Transit Mode & Leg Selector -->
+            <div class="mt-4">
+              <div class="text-xs text-slate-400 mb-2 flex items-center justify-between">
+                <span>Transportation & Route Legs (Click to inspect):</span>
+                <span class="text-amber-300 font-medium">34% Cheaper vs. Manual</span>
               </div>
-              <div class="grid grid-cols-4 gap-2" id="hero-route-tabs">
-                <button type="button" onclick="selectHeroLeg(0)" class="hero-leg-btn active-leg p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-left transition">
-                  <div class="text-[10px] text-emerald-300 font-semibold">START</div>
-                  <div class="font-bold text-xs sm:text-sm text-white truncate">Istanbul</div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="selectHeroLeg(0)" class="hero-leg-btn p-3 rounded-2xl bg-violet-500/20 border border-violet-400/60 text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">✈️ Flight</span>
+                    <span class="text-[11px] text-amber-300 font-semibold">€68</span>
+                  </div>
+                  <div class="text-[11px] text-slate-300 mt-1">IST → VIE • 2h 15m</div>
                 </button>
-                <button type="button" onclick="selectHeroLeg(1)" class="hero-leg-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition">
-                  <div class="text-[10px] text-slate-400 font-semibold">DAYS 1–3</div>
-                  <div class="font-bold text-xs sm:text-sm text-white truncate">Vienna</div>
+                <button type="button" onclick="selectHeroLeg(1)" class="hero-leg-btn p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">🚄 Train</span>
+                    <span class="text-[11px] text-amber-300 font-semibold">€19</span>
+                  </div>
+                  <div class="text-[11px] text-slate-300 mt-1">VIE → PRG • 4h 05m</div>
                 </button>
-                <button type="button" onclick="selectHeroLeg(2)" class="hero-leg-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition">
-                  <div class="text-[10px] text-slate-400 font-semibold">DAYS 4–6</div>
-                  <div class="font-bold text-xs sm:text-sm text-white truncate">Prague</div>
-                </button>
-                <button type="button" onclick="selectHeroLeg(3)" class="hero-leg-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition">
-                  <div class="text-[10px] text-slate-400 font-semibold">DAYS 7–9</div>
-                  <div class="font-bold text-xs sm:text-sm text-white truncate">Berlin</div>
+                <button type="button" onclick="selectHeroLeg(2)" class="hero-leg-btn p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-white">🚌 Bus / Rail</span>
+                    <span class="text-[11px] text-amber-300 font-semibold">€22</span>
+                  </div>
+                  <div class="text-[11px] text-slate-300 mt-1">PRG → BER • 4h 15m</div>
                 </button>
               </div>
             </div>
 
-            <!-- Dynamic Leg Detail Preview -->
-            <div id="hero-leg-detail" class="mt-4 p-4 rounded-2xl bg-slate-900/85 border border-white/10 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-cyan-300">Leg 1: Istanbul (IST) → Vienna (VIE)</span>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">Direct Flight • 2h 15m</span>
+            <!-- Visual Stylized European Route Map + Leg Detail -->
+            <div class="mt-4 grid sm:grid-cols-12 gap-3 items-stretch">
+              <div id="hero-leg-detail" class="sm:col-span-7 p-4 rounded-2xl bg-slate-950/75 border border-white/10 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-bold text-amber-300">Leg 1: Istanbul → Vienna (Days 1–3)</div>
+                  <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    Early-morning direct flight + S7 city rail unlocks full afternoon access to MuseumsQuartier & Belvedere with zero layover fatigue.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 mt-3 border-t border-white/10 text-[11px]">
+                  <span class="text-slate-400">Daily Walk: <strong class="text-white">7.4 km</strong></span>
+                  <span class="text-emerald-400 font-semibold">Transit Score: 96%</span>
+                </div>
               </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                AI selected early-morning student fare (€68) + direct S7 airport rail (€4.40), saving 3.5 hours vs. layover alternatives and unlocking full afternoon museum entry.
-              </p>
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <div class="p-2.5 rounded-xl bg-white/5">
-                  <div class="text-[10px] text-slate-400">Est. Leg Spend</div>
-                  <div class="font-bold text-sm text-white">€185</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-white/5">
-                  <div class="text-[10px] text-slate-400">Daily Walk</div>
-                  <div class="font-bold text-sm text-cyan-300">7.4 km/day</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-white/5">
-                  <div class="text-[10px] text-slate-400">Transit Efficiency</div>
-                  <div class="font-bold text-sm text-emerald-400">96%</div>
-                </div>
+
+              <!-- Stylized Route Vector Map -->
+              <div class="sm:col-span-5 rounded-2xl bg-slate-950/85 border border-white/10 p-3 relative overflow-hidden flex flex-col justify-between min-h-[135px]">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold z-10">Corridor Preview</div>
+                <svg class="w-full h-24 my-auto" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Subtle grid lines -->
+                  <path d="M0 30H200M0 60H200M0 90H200M50 0V110M100 0V110M150 0V110" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+                  <!-- Glowing Route Path -->
+                  <path d="M172 92C142 84 126 68 110 56C94 44 82 38 66 34C52 30 42 22 30 16" stroke="url(#heroRouteStroke)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+                  <defs>
+                    <linearGradient id="heroRouteStroke" x1="172" y1="92" x2="30" y2="16" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F59E0B"/>
+                      <stop offset="50%" stop-color="#EC4899"/>
+                      <stop offset="100%" stop-color="#8B5CF6"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- City Nodes -->
+                  <circle cx="172" cy="92" r="5" fill="#F59E0B"/>
+                  <text x="148" y="105" fill="#FDE68A" font-size="8" font-family="Inter">IST</text>
+                  <circle cx="110" cy="56" r="4.5" fill="#FB7185"/>
+                  <text x="116" y="55" fill="#F8FAFC" font-size="8" font-family="Inter">VIE</text>
+                  <circle cx="66" cy="34" r="4.5" fill="#C084FC"/>
+                  <text x="72" y="32" fill="#F8FAFC" font-size="8" font-family="Inter">PRG</text>
+                  <circle cx="30" cy="16" r="5" fill="#8B5CF6"/>
+                  <text x="12" y="14" fill="#DDD6FE" font-size="8" font-family="Inter">BER</text>
+                </svg>
+                <div class="text-[10px] text-violet-300 font-medium z-10">4 Cities • 1 Unified Plan</div>
               </div>
             </div>
 
-            <!-- Total Budget Progress Bar -->
-            <div class="mt-5 pt-4 border-t border-white/10">
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-400 font-medium">Total Budget Tracker (All Transport + Hostels + Activities)</span>
-                <span class="font-bold text-white">€640 <span class="text-slate-400 font-normal">/ €700 Cap</span></span>
+            <!-- Travel Experience Score Progress Bar -->
+            <div class="mt-4 p-3.5 rounded-2xl bg-slate-950/70 border border-white/10">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-semibold text-slate-200">Travel Experience Score</span>
+                <span id="hero-score-val" class="font-display font-extrabold text-base text-amber-300">94<span class="text-xs text-slate-400 font-normal">/100</span></span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full rounded-full route-line" style="width: 91%;"></div>
+                <div id="hero-score-bar" class="h-full rounded-full sunset-bar transition-all duration-500" style="width: 94%;"></div>
               </div>
-              <div class="flex justify-between items-center mt-3 text-[11px] text-slate-400">
-                <span>⚡ Adaptive Companion: Active (Weather & Rail Monitoring)</span>
-                <span class="text-emerald-400 font-semibold">€60 Buffer Saved</span>
+            </div>
+
+            <!-- Bottom Cost Estimation Row -->
+            <div class="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-white/5">
+                <div class="font-display font-extrabold text-base text-white">€340</div>
+                <div class="text-[10px] text-slate-400">Optimized Route</div>
+              </div>
+              <div class="p-2 rounded-xl bg-white/5">
+                <div class="font-display font-extrabold text-base text-slate-300 line-through">€515</div>
+                <div class="text-[10px] text-slate-400">Unoptimized Avg.</div>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-400/30">
+                <div class="font-display font-extrabold text-base text-amber-300">€175 Saved</div>
+                <div class="text-[10px] text-amber-200/80">Student Budget Cap</div>
               </div>
             </div>
           </div>
@@ -296,120 +360,120 @@
   </section>
 
   <!-- 2. THE PROBLEM VS. OUR SOLUTION -->
-  <section id="problem-solution" class="py-20 border-t border-white/10 bg-slate-950/60">
+  <section id="problem-solution" class="py-20 border-t border-white/10 bg-[#050814]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Why Traditional Planning Fails</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Why Traditional Travel Planning Fails</span>
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
           From Tab-Switching Chaos to One Intelligent Journey
         </h2>
         <p class="text-slate-400 mt-3 text-sm sm:text-base">
-          Multi-city travel shouldn't require 18 browser tabs, spreadsheets, and guesswork. Here is how Elsewhere transforms the student travel experience.
+          Multi-destination travel shouldn't require 18 browser tabs, spreadsheets, and guesswork. Elsewhere unifies planning before departure and adapts dynamically on the road.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8 items-stretch">
         <!-- The Problem Card -->
-        <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-red-950/25 to-slate-900/70 border border-red-500/20 flex flex-col justify-between">
+        <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-rose-950/25 to-[#0F142B] border border-rose-500/25 flex flex-col justify-between">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-300 text-xs font-bold mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold mb-5">
               <span>✕ THE PROBLEM</span>
             </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-4">Fragmented, Rigid & Overwhelming</h3>
+            <h3 class="font-display text-2xl font-bold text-white mb-4">Complicated, Fragmented & Rigid</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              Planning a multi-city or multi-country trip is complicated and time-consuming—especially for university students with limited budgets and tight academic breaks.
+              Planning a multi-city or multi-country trip is overwhelming—especially for university students with limited budgets and tight academic breaks.
             </p>
             <ul class="space-y-4 text-sm text-slate-300">
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">1</span>
+                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">1</span>
                 <div>
-                  <strong class="text-white">Endless Platform Switching:</strong> Hours wasted jumping between Booking.com, Skyscanner, Google Maps, rail portals, and travel blogs.
+                  <strong class="text-white">Fragmented Travel Planning:</strong> Hours wasted switching between booking websites, maps, transportation platforms, and travel blogs.
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">2</span>
+                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">2</span>
                 <div>
-                  <strong class="text-white">Inefficient Routes & Wasted Time:</strong> Unrealistic schedules, exhausting transfers, and hidden transit costs eat into valuable vacation days.
+                  <strong class="text-white">Inefficient Routes & Budget Strain:</strong> Unrealistic schedules and poorly sequenced transfers waste valuable vacation days and inflate expenses.
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">3</span>
+                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">3</span>
                 <div>
-                  <strong class="text-white">Fragile Itineraries:</strong> Unexpected train delays, sudden rainstorms, or sold-out venues disrupt entire multi-city plans with no smart fallback.
+                  <strong class="text-white">Disrupted Itineraries:</strong> Unexpected delays, weather changes, or sudden schedule shifts can derail entire multi-city plans.
                 </div>
               </li>
             </ul>
           </div>
-          <div class="mt-8 pt-5 border-t border-red-500/15 flex items-center justify-between text-xs text-red-300/80">
-            <span>Avg. planning time: 14+ hours per trip</span>
-            <span>High budget overrun risk</span>
+          <div class="mt-8 pt-5 border-t border-rose-500/20 flex items-center justify-between text-xs text-rose-300/85">
+            <span>14+ hours spent researching per trip</span>
+            <span>Zero real-time adaptability</span>
           </div>
         </div>
 
         <!-- Our Solution Card -->
-        <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-emerald-950/30 to-slate-900/80 border border-emerald-500/30 shadow-xl shadow-emerald-950/20 flex flex-col justify-between">
+        <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-violet-950/35 to-[#0F142B] border border-violet-500/35 shadow-xl shadow-violet-950/25 flex flex-col justify-between">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold mb-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-200 text-xs font-bold mb-5">
               <span>✓ OUR SOLUTION: ELSEWHERE</span>
             </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-4">All-in-One AI Trip Architect & Companion</h3>
+            <h3 class="font-display text-2xl font-bold text-white mb-4">AI Trip Optimizer & Adaptive Companion</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              Elsewhere brings the entire travel planning lifecycle into one smart platform—optimizing routes, budgets, and daily experiences before and during your trip.
+              Elsewhere brings the entire travel planning journey into one smart platform—optimizing routes, estimating costs, simulating days, and adjusting live when plans change.
             </p>
             <ul class="space-y-4 text-sm text-slate-300">
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span class="w-6 h-6 rounded-lg bg-violet-500/25 text-violet-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
                 <div>
-                  <strong class="text-white">AI Multi-Destination Optimization:</strong> Automatically sequences cities and compares trains, buses, and budget flights to maximize time and savings.
+                  <strong class="text-white">AI Multi-Destination Optimization:</strong> Automatically recommends destinations, compares transit modes, and sequences routes for maximum time and cost efficiency.
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
                 <div>
-                  <strong class="text-white">Pre-Trip Simulation & Experience Score:</strong> Preview daily activities, transit times, and walking distances before departure—and compare routes objectively.
+                  <strong class="text-white">Trip Simulation & Travel Experience Score:</strong> Preview daily activities, transit times, and walking distances before departure—and compare itineraries objectively.
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
                 <div>
-                  <strong class="text-white">Adaptive Travel Companion:</strong> Dynamically re-optimizes schedules in real time when delays, weather shifts, or unexpected changes happen.
+                  <strong class="text-white">Adaptive Travel Companion:</strong> Automatically adjusts plans when delays, weather changes, or unexpected situations occur to maximize vacation time.
                 </div>
               </li>
             </ul>
           </div>
-          <div class="mt-8 pt-5 border-t border-emerald-500/20 flex items-center justify-between text-xs text-emerald-300">
-            <span>Generated in &lt; 30 seconds</span>
-            <span>100% Budget-Aligned</span>
+          <div class="mt-8 pt-5 border-t border-violet-500/25 flex items-center justify-between text-xs text-amber-300">
+            <span>Personalized itinerary in &lt; 30 seconds</span>
+            <span>Live disruption protection</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE TRIP PLANNER & SIMULATOR DEMO (LIVE PROTOTYPE WIDGET) -->
+  <!-- 3. INTERACTIVE AI TRIP PLANNER & LIVE SIMULATOR PROTOTYPE -->
   <section id="simulator" class="py-20 border-t border-white/10 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            Interactive Product Prototype
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Interactive Product Demo
           </span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
-            Live AI Trip Planner & Simulation Engine
+            Live AI Trip Simulator & Adaptive Companion
           </h2>
           <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
-            Configure your student budget, duration, pace, and interests below. Watch Elsewhere generate an optimized multi-city itinerary, calculate your <strong class="text-white">Travel Experience Score</strong>, and adapt live to disruptions.
+            Test our personalization engine: adjust starting city, student budget, trip duration, pace, and interests—then trigger a real-time disruption to see the Adaptive Travel Companion re-route live.
           </p>
         </div>
 
         <!-- Disruption Simulator Toggle -->
-        <div class="glass-panel p-3 rounded-2xl border border-orange-500/30 flex items-center gap-3">
+        <div class="glass-panel p-3.5 rounded-2xl border border-amber-500/35 flex items-center gap-3 shrink-0">
           <div class="text-xs">
-            <div class="font-bold text-orange-300">Adaptive Companion Test</div>
-            <div class="text-slate-400">Simulate train delay & rainstorm</div>
+            <div class="font-bold text-amber-300">Adaptive Companion Test</div>
+            <div class="text-slate-400">Simulate flight delay & rainstorm</div>
           </div>
-          <button id="disruption-toggle" type="button" onclick="toggleDisruption()" class="px-4 py-2 rounded-xl text-xs font-bold bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 transition">
+          <button id="disruption-toggle" type="button" onclick="toggleDisruption()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition">
             Simulate Disruption
           </button>
         </div>
@@ -419,14 +483,14 @@
         <!-- Left Controls Panel -->
         <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 space-y-6 h-fit">
           <div class="flex items-center justify-between border-b border-white/10 pb-4">
-            <h3 class="font-display font-bold text-lg text-white">1. Configure Your Journey</h3>
-            <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-semibold">Student Mode</span>
+            <h3 class="font-display font-bold text-lg text-white">1. Personalize Your Journey</h3>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-200 font-semibold">AI Engine v1.0</span>
           </div>
 
           <!-- Starting City -->
           <div>
-            <label for="start-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Starting City (Hub)</label>
-            <select id="start-city" onchange="generateItinerary()" class="w-full rounded-xl bg-slate-900 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+            <label for="start-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Starting Location</label>
+            <select id="start-city" onchange="generateItinerary()" class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-400">
               <option value="Istanbul">Istanbul, Türkiye (IST / SAW)</option>
               <option value="Madrid">Madrid, Spain (Erasmus Hub)</option>
               <option value="Rome">Rome, Italy (FCO / Termini)</option>
@@ -437,8 +501,8 @@
           <!-- Total Budget Slider -->
           <div>
             <div class="flex justify-between items-center mb-2">
-              <label for="budget-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Trip Budget</label>
-              <span id="budget-display" class="font-display font-extrabold text-lg text-emerald-400">€650</span>
+              <label for="budget-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Student Budget</label>
+              <span id="budget-display" class="font-display font-extrabold text-lg text-amber-300">€650</span>
             </div>
             <input id="budget-slider" type="range" min="300" max="1500" step="50" value="650" oninput="generateItinerary()" class="w-full" />
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
@@ -451,14 +515,14 @@
           <!-- Duration Slider -->
           <div>
             <div class="flex justify-between items-center mb-2">
-              <label for="days-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Trip Duration</label>
-              <span id="days-display" class="font-display font-extrabold text-lg text-cyan-400">8 Days</span>
+              <label for="days-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Available Time</label>
+              <span id="days-display" class="font-display font-extrabold text-lg text-violet-300">8 Days</span>
             </div>
             <input id="days-slider" type="range" min="4" max="14" step="1" value="8" oninput="generateItinerary()" class="w-full" />
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
               <span>4 Days (Long Weekend)</span>
               <span>9 Days</span>
-              <span>14 Days (Semester Break)</span>
+              <span>14 Days (Academic Break)</span>
             </div>
           </div>
 
@@ -466,10 +530,10 @@
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Travel Pace</label>
             <div class="grid grid-cols-3 gap-2" id="pace-group">
-              <button type="button" data-pace="Chill" onclick="setPace('Chill')" class="pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
-                ☕ Chill
+              <button type="button" data-pace="Relaxed" onclick="setPace('Relaxed')" class="pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
+                ☕ Relaxed
               </button>
-              <button type="button" data-pace="Balanced" onclick="setPace('Balanced')" class="pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-500/20 border border-emerald-400 text-emerald-300 transition">
+              <button type="button" data-pace="Balanced" onclick="setPace('Balanced')" class="pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-violet-500/25 border border-violet-400 text-violet-200 transition">
                 ⚖️ Balanced
               </button>
               <button type="button" data-pace="Fast-Paced" onclick="setPace('Fast-Paced')" class="pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
@@ -480,19 +544,19 @@
 
           <!-- Personal Interests -->
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Personal Interests (Select Multiple)</label>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Personal Interests</label>
             <div class="flex flex-wrap gap-2" id="interest-tags">
-              <button type="button" data-interest="Culture" onclick="toggleInterest(this)" class="interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 border border-cyan-400 text-cyan-200 transition">
-                🏛️ Culture & Art
+              <button type="button" data-interest="Culture" onclick="toggleInterest(this)" class="interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 border border-amber-400 text-amber-200 transition">
+                🏛️ Culture
               </button>
-              <button type="button" data-interest="Nightlife" onclick="toggleInterest(this)" class="interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 border border-cyan-400 text-cyan-200 transition">
-                🎶 Student Nightlife
+              <button type="button" data-interest="Nightlife" onclick="toggleInterest(this)" class="interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 border border-amber-400 text-amber-200 transition">
+                🎶 Nightlife
               </button>
               <button type="button" data-interest="Local Cuisine" onclick="toggleInterest(this)" class="interest-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
                 🍜 Local Cuisine
               </button>
               <button type="button" data-interest="Nature" onclick="toggleInterest(this)" class="interest-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
-                🌲 Nature & Parks
+                🌲 Nature
               </button>
               <button type="button" data-interest="Adventure" onclick="toggleInterest(this)" class="interest-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition">
                 🧗 Adventure
@@ -505,18 +569,18 @@
         <div class="lg:col-span-7 space-y-6">
           
           <!-- Adaptive Alert Banner (Visible when Disruption Toggle is Active) -->
-          <div id="adaptive-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-emerald-500/20 border border-orange-400/50 shadow-lg">
+          <div id="adaptive-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/20 via-rose-500/15 to-violet-500/20 border border-amber-400/50 shadow-lg">
             <div class="flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-orange-500/25 border border-orange-400/40 flex items-center justify-center shrink-0 text-orange-300 font-bold text-lg">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-400/40 flex items-center justify-center shrink-0 text-amber-300 font-bold text-lg">
                 ⚡
               </div>
               <div class="flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-orange-300">Adaptive Travel Companion Triggered</span>
-                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Re-optimized in 1.2s</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Adaptive Travel Companion Active</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Re-optimized in 1.1s</span>
                 </div>
                 <p id="adaptive-message" class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
-                  Detected 2h rail delay & afternoon rainstorm on Day 4. Automatically swapped outdoor walking tour for indoor museum pass, shifted train to high-speed express at €0 extra fee, and preserved 94% of planned highlights!
+                  Detected 2h transit delay & afternoon rainstorm. Automatically swapped outdoor walking blocks for sheltered cultural passes, rebooked express connection at €0 extra cost, and preserved 94% of your itinerary highlights.
                 </p>
               </div>
             </div>
@@ -526,72 +590,72 @@
           <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-white/10">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
               <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">AI Optimized Multi-City Route</div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-violet-300">Simulated Multi-Destination Itinerary</div>
                 <h3 id="sim-route-title" class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1">
                   Istanbul → Budapest → Vienna → Prague
                 </h3>
                 <p id="sim-route-subtitle" class="text-xs text-slate-400 mt-1">
-                  3 Countries • Balanced Pace • Optimized for Culture & Student Nightlife
+                  3 Destinations • Balanced Pace • Tailored for Culture, Nightlife
                 </p>
               </div>
 
               <!-- Dynamic Travel Experience Score -->
-              <div class="flex items-center gap-3.5 bg-slate-900/90 px-4 py-3 rounded-2xl border border-emerald-500/35">
+              <div class="flex items-center gap-3.5 bg-slate-950/90 px-4 py-3 rounded-2xl border border-amber-400/35">
                 <div>
                   <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Travel Experience Score</div>
                   <div class="flex items-baseline gap-1">
-                    <span id="sim-score" class="font-display text-3xl font-extrabold text-emerald-400">93</span>
+                    <span id="sim-score" class="font-display text-3xl font-extrabold text-amber-300">94</span>
                     <span class="text-xs text-slate-400">/100</span>
                   </div>
                 </div>
                 <div class="h-10 w-[1px] bg-white/10"></div>
                 <div class="text-xs">
-                  <div id="sim-score-badge" class="font-bold text-cyan-300">Optimal Match</div>
-                  <div id="sim-budget-status" class="text-emerald-400 text-[11px]">Within Budget</div>
+                  <div id="sim-score-badge" class="font-bold text-violet-300">Optimal Match</div>
+                  <div class="text-emerald-400 text-[11px]">Within Budget</div>
                 </div>
               </div>
             </div>
 
-            <!-- 4 Simulation KPIs -->
+            <!-- 4 Pre-Trip Simulation KPIs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
-              <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-white/5">
+              <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/5">
                 <div class="text-[11px] text-slate-400">Estimated Total Cost</div>
                 <div id="kpi-cost" class="font-display text-xl font-extrabold text-white mt-1">€615</div>
-                <div id="kpi-savings" class="text-[11px] text-emerald-400 mt-0.5">€35 under budget</div>
+                <div id="kpi-savings" class="text-[11px] text-emerald-400 mt-0.5">€35 buffer saved</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-white/5">
-                <div class="text-[11px] text-slate-400">Avg. Daily Walk</div>
-                <div id="kpi-walk" class="font-display text-xl font-extrabold text-cyan-300 mt-1">7.8 km</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Clustered POIs</div>
+              <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/5">
+                <div class="text-[11px] text-slate-400">Daily Walking Distance</div>
+                <div id="kpi-walk" class="font-display text-xl font-extrabold text-violet-300 mt-1">7.8 km</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Clustered route</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-white/5">
-                <div class="text-[11px] text-slate-400">Total Transit Time</div>
-                <div id="kpi-transit" class="font-display text-xl font-extrabold text-orange-300 mt-1">9.5 hrs</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Direct rail & flights</div>
+              <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/5">
+                <div class="text-[11px] text-slate-400">Transportation Time</div>
+                <div id="kpi-transit" class="font-display text-xl font-extrabold text-amber-300 mt-1">9.3 hrs</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Direct rail & air</div>
               </div>
-              <div class="p-3.5 rounded-2xl bg-slate-900/75 border border-white/5">
-                <div class="text-[11px] text-slate-400">Curated Activities</div>
-                <div id="kpi-activities" class="font-display text-xl font-extrabold text-purple-300 mt-1">18 Stops</div>
+              <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/5">
+                <div class="text-[11px] text-slate-400">Daily Activities</div>
+                <div id="kpi-activities" class="font-display text-xl font-extrabold text-rose-300 mt-1">16 Stops</div>
                 <div class="text-[11px] text-slate-400 mt-0.5">Student discounts</div>
               </div>
             </div>
 
-            <!-- Cost Breakdown Bar -->
+            <!-- Cost Allocation Bar -->
             <div class="mb-6">
               <div class="flex justify-between text-xs mb-2">
-                <span class="font-semibold text-slate-300">Smart Cost Allocation</span>
-                <span id="breakdown-legend" class="text-slate-400">Transport 34% • Stay 38% • Food & Activities 28%</span>
+                <span class="font-semibold text-slate-300">Smart Expense Breakdown</span>
+                <span id="breakdown-legend" class="text-slate-400">Transport €197 • Stay €240 • Activities €178</span>
               </div>
               <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden flex">
-                <div id="bar-transport" class="bg-emerald-400 h-full transition-all duration-500" style="width: 34%"></div>
-                <div id="bar-stay" class="bg-cyan-400 h-full transition-all duration-500" style="width: 38%"></div>
-                <div id="bar-food" class="bg-orange-400 h-full transition-all duration-500" style="width: 28%"></div>
+                <div id="bar-transport" class="bg-violet-500 h-full transition-all duration-500" style="width: 32%"></div>
+                <div id="bar-stay" class="bg-rose-400 h-full transition-all duration-500" style="width: 39%"></div>
+                <div id="bar-food" class="bg-amber-400 h-full transition-all duration-500" style="width: 29%"></div>
               </div>
             </div>
 
-            <!-- City-by-City Simulated Itinerary Cards -->
+            <!-- Stop-by-Stop Simulated Breakdown -->
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Simulated Stop-by-Stop Breakdown</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Pre-Trip Stop-by-Stop Simulation</div>
               <div id="sim-stops-container" class="space-y-3">
                 <!-- Populated dynamically by JS -->
               </div>
@@ -604,174 +668,137 @@
   </section>
 
   <!-- 4. HOW IT WORKS (5-STEP FLOW) -->
-  <section id="how-it-works" class="py-20 border-t border-white/10 bg-slate-950/60">
+  <section id="how-it-works" class="py-20 border-t border-white/10 bg-[#050814]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Seamless User Flow</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-violet-400">Seamless User Journey</span>
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
           How Elsewhere Works in 5 Steps
         </h2>
         <p class="text-slate-400 mt-3 text-sm sm:text-base">
-          Designed for speed, clarity, and real-world adaptability from initial spark to landing back home.
+          From entering your student budget to exploring with real-time disruption protection.
         </p>
       </div>
 
-      <!-- Interactive 5-Step Selector -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <!-- Step 1 -->
-        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10 relative">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-emerald-500/30">
-            01
-          </div>
-          <h3 class="font-display font-bold text-base text-white mb-2">Set Origin, Dates & Budget</h3>
+        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10">
+          <div class="w-9 h-9 rounded-xl bg-violet-500/20 text-violet-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-violet-500/35">01</div>
+          <h3 class="font-display font-bold text-base text-white mb-2">Enter Origin, Dates & Budget</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Enter your starting location, available academic break dates, and hard total budget cap.
+            Set your starting location, travel dates, and total budget cap in seconds.
           </p>
         </div>
 
-        <!-- Step 2 -->
-        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10 relative">
-          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-cyan-500/30">
-            02
-          </div>
-          <h3 class="font-display font-bold text-base text-white mb-2">Choose Destinations & Style</h3>
+        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10">
+          <div class="w-9 h-9 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-fuchsia-500/35">02</div>
+          <h3 class="font-display font-bold text-base text-white mb-2">Select Destinations & Interests</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Pick preferred cities or let AI suggest hidden gems matching your pace, culture, nightlife, or food interests.
+            Choose preferred cities, pace, and passions—culture, nightlife, local cuisine, nature, or adventure.
           </p>
         </div>
 
-        <!-- Step 3 -->
-        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10 relative">
-          <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-teal-500/30">
-            03
-          </div>
-          <h3 class="font-display font-bold text-base text-white mb-2">Get Optimized Multi-City Route</h3>
+        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10">
+          <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-rose-500/35">03</div>
+          <h3 class="font-display font-bold text-base text-white mb-2">Receive Optimized Itinerary</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Receive a personalized multi-destination itinerary sequencing the cheapest, fastest transit links.
+            Get a personalized multi-destination itinerary with optimized routes and transportation alternatives.
           </p>
         </div>
 
-        <!-- Step 4 -->
-        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10 relative">
-          <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-orange-500/30">
-            04
-          </div>
-          <h3 class="font-display font-bold text-base text-white mb-2">Preview via Trip Simulation</h3>
+        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-amber-500/35">04</div>
+          <h3 class="font-display font-bold text-base text-white mb-2">Simulate & Review Score</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Review estimated costs, walking distances, transit times, and your Travel Experience Score before booking.
+            Preview daily activities, estimated costs, travel times, walking distances, and Travel Experience Score.
           </p>
         </div>
 
-        <!-- Step 5 -->
-        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10 relative">
-          <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-purple-500/30">
-            05
-          </div>
-          <h3 class="font-display font-bold text-base text-white mb-2">Explore with Adaptive AI</h3>
+        <div class="glass-panel glass-card-hover rounded-2xl p-5 border border-white/10">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 font-display font-extrabold flex items-center justify-center text-sm mb-4 border border-emerald-500/35">05</div>
+          <h3 class="font-display font-bold text-base text-white mb-2">Customize & Start Exploring</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Customize freely and travel stress-free while our Adaptive Companion handles delays and weather shifts live.
+            Fine-tune any stop and travel worry-free with our Adaptive Travel Companion handling delays live.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. MARKET OPPORTUNITY, TARGET AUDIENCE & WHY NOW (INVESTOR FOCUS) -->
+  <!-- 5. MARKET OPPORTUNITY, WHO WILL BUY & WHY NOW -->
   <section id="market" class="py-20 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Investor Thesis & Market Opportunity</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Market Opportunity & Thesis</span>
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
-          Capturing Europe's Digital-Native Student Travelers
+          Built for Digital-Native University Explorers
         </h2>
         <p class="text-slate-400 mt-3 text-sm sm:text-base">
-          A high-frequency, viral beachhead market with built-in network effects and natural expansion into broader independent travel.
+          Starting with high-frequency Erasmus & student travelers in Europe, with clear expansion into the broader independent travel market.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6">
         <!-- Who Will Buy -->
         <div class="glass-panel glass-card-hover rounded-3xl p-7 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/20 border border-violet-500/35 flex items-center justify-center text-violet-300 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
           </div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Primary Beachhead</div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Who Will Buy?</h3>
+          <div class="text-xs font-bold uppercase tracking-wider text-violet-300 mb-1">Who Will Buy?</div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Erasmus & Student Travelers (18–25)</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            University students aged <strong class="text-white">18–25</strong> seeking affordable international travel—specifically <strong class="text-white">Erasmus+ participants, exchange students,</strong> and budget-conscious explorers traveling across Europe during academic breaks.
+            Our primary target market consists of university students aged <strong class="text-white">18–25</strong> interested in affordable international travel—particularly <strong class="text-white">Erasmus students, exchange students,</strong> and budget-conscious explorers touring multiple European destinations during academic breaks.
           </p>
           <div class="space-y-2 pt-3 border-t border-white/10 text-xs text-slate-400">
-            <div class="flex justify-between"><span>Core Age Demographic:</span><span class="text-white font-semibold">18 – 25 Years</span></div>
-            <div class="flex justify-between"><span>Trip Frequency:</span><span class="text-white font-semibold">3 – 5 Multi-City Trips / Yr</span></div>
-            <div class="flex justify-between"><span>Expansion Path:</span><span class="text-emerald-400 font-semibold">All Independent Travelers</span></div>
+            <div class="flex justify-between"><span>Early Adopters:</span><span class="text-white font-semibold">Digitally Active Students</span></div>
+            <div class="flex justify-between"><span>Expansion Horizon:</span><span class="text-amber-300 font-semibold">Broader Independent Travelers</span></div>
           </div>
         </div>
 
         <!-- Why Now? -->
         <div class="glass-panel glass-card-hover rounded-3xl p-7 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-300 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
-          <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1">Market Timing</div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Why Now?</h3>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Why Now?</div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Rising Costs Meet AI Personalization</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            Rising accommodation and flight costs collide with surging youth demand for authentic, multi-destination experiences. Students need intelligent budget optimization more than ever.
+            Digitally connected young travelers increasingly seek flexible, affordable, and personalized travel experiences. Rising travel expenses and the complexity of multi-city journeys create an urgent need for smarter budget optimization.
           </p>
-          <ul class="space-y-2.5 pt-3 border-t border-white/10 text-xs text-slate-300">
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-              <span>Inflation drives strict budget-first trip planning</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-              <span>Gen-Z expects instant AI personalization over static lists</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-              <span>Rail & low-cost carrier density in Europe enables smart routing</span>
-            </li>
+          <ul class="space-y-2 pt-3 border-t border-white/10 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Strict student budgets demand cost-optimized routing</span></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>AI enables instant multi-city simulation & live re-routing</span></li>
           </ul>
         </div>
 
-        <!-- Go-To-Market Strategy -->
+        <!-- Market Opportunity & Go-To-Market -->
         <div class="glass-panel glass-card-hover rounded-3xl p-7 border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/35 flex items-center justify-center text-rose-300 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
-          <div class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">Distribution & Growth</div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Go-To-Market Channels</h3>
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1">Market Opportunity</div>
+          <h3 class="font-display text-xl font-bold text-white mb-3">Community-Led European Growth</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            Low-CAC, community-led acquisition anchored inside university campuses and exchange student ecosystems where group travel decisions happen organically.
+            Our initial market focuses on university students, Erasmus participants, and young international travelers exploring Europe on a limited budget—reached through university communities, student networks, and digital channels.
           </p>
           <div class="space-y-2 pt-3 border-t border-white/10 text-xs text-slate-300">
-            <div class="flex items-center justify-between">
-              <span>• Erasmus & ESN Student Networks</span>
-              <span class="text-orange-300 font-semibold">High Viral Loop</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span>• Campus Ambassadors & Travel Clubs</span>
-              <span class="text-orange-300 font-semibold">Peer Trust</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span>• Shareable Trip Simulation Cards</span>
-              <span class="text-orange-300 font-semibold">Social Growth</span>
-            </div>
+            <div class="flex justify-between"><span>Primary Channels:</span><span class="text-white font-semibold">University & Erasmus Networks</span></div>
+            <div class="flex justify-between"><span>Viral Loop:</span><span class="text-rose-300 font-semibold">Shared Group Itineraries</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. COMPETITIVE ADVANTAGE MATRIX -->
-  <section id="competition" class="py-20 border-t border-white/10 bg-slate-950/60">
+  <!-- 6. COMPETITION & DIFFERENTIATION -->
+  <section id="competition" class="py-20 border-t border-white/10 bg-[#050814]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Competition & Differentiation</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-violet-400">Competition & Differentiation</span>
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
-          Why Elsewhere Wins Over Single-Purpose Tools
+          One Integrated Experience vs. Fragmented Tools
         </h2>
         <p class="text-slate-400 mt-3 text-sm sm:text-base">
-          Incumbents solve isolated pieces of travel. Elsewhere unifies multi-city optimization, total budget control, pre-trip simulation, and real-time adaptation.
+          Unlike Booking.com, Skyscanner, and Google Maps—which focus on isolated pieces of travel—Elsewhere combines multi-destination optimization, budget management, simulation, and real-time adaptation.
         </p>
       </div>
 
@@ -779,12 +806,12 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="border-b border-white/10 bg-slate-900/80 text-xs uppercase tracking-wider">
-                <th class="py-5 px-6 text-slate-400 font-semibold">Platform Capability</th>
-                <th class="py-5 px-6 bg-emerald-500/15 text-emerald-300 font-extrabold border-x border-emerald-500/25">
+              <tr class="border-b border-white/10 bg-slate-950/80 text-xs uppercase tracking-wider">
+                <th class="py-5 px-6 text-slate-400 font-semibold">Core Capability</th>
+                <th class="py-5 px-6 bg-violet-500/20 text-amber-300 font-extrabold border-x border-violet-500/30">
                   <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                    Elsewhere (AI)
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    Elsewhere
                   </div>
                 </th>
                 <th class="py-5 px-6 text-slate-300 font-semibold">Booking.com</th>
@@ -795,38 +822,38 @@
             <tbody class="divide-y divide-white/10 text-sm">
               <tr>
                 <td class="py-4 px-6 font-medium text-white">Multi-Destination Route Optimization</td>
-                <td class="py-4 px-6 bg-emerald-500/10 border-x border-emerald-500/20 text-emerald-300 font-bold">✓ Full AI Multi-City Sequencing</td>
+                <td class="py-4 px-6 bg-violet-500/10 border-x border-violet-500/20 text-amber-300 font-bold">✓ Full AI Multi-City Sequencing</td>
                 <td class="py-4 px-6 text-slate-500">✕ Single-city stays</td>
-                <td class="py-4 px-6 text-amber-300/80">~ Multi-city flight search only</td>
-                <td class="py-4 px-6 text-amber-300/80">~ Manual point-to-point</td>
+                <td class="py-4 px-6 text-slate-400">~ Multi-city flight search only</td>
+                <td class="py-4 px-6 text-slate-400">~ Manual point-to-point</td>
               </tr>
               <tr>
                 <td class="py-4 px-6 font-medium text-white">End-to-End Student Budget Management</td>
-                <td class="py-4 px-6 bg-emerald-500/10 border-x border-emerald-500/20 text-emerald-300 font-bold">✓ Holistic Cap (Transit+Stay+Fun)</td>
-                <td class="py-4 px-6 text-slate-500">✕ Lodging price filter only</td>
-                <td class="py-4 px-6 text-slate-500">✕ Flight price filter only</td>
-                <td class="py-4 px-6 text-slate-500">✕ No budget engine</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-6 font-medium text-white">AI Personalization (Pace & Interests)</td>
-                <td class="py-4 px-6 bg-emerald-500/10 border-x border-emerald-500/20 text-emerald-300 font-bold">✓ Tailored Student Style & Pace</td>
-                <td class="py-4 px-6 text-slate-500">✕ Generic popularity</td>
-                <td class="py-4 px-6 text-slate-500">✕ Price/duration sort</td>
-                <td class="py-4 px-6 text-amber-300/80">~ Basic POI suggestions</td>
+                <td class="py-4 px-6 bg-violet-500/10 border-x border-violet-500/20 text-amber-300 font-bold">✓ Unified Cap (Transit+Stay+Fun)</td>
+                <td class="py-4 px-6 text-slate-500">✕ Lodging filter only</td>
+                <td class="py-4 px-6 text-slate-500">✕ Flight filter only</td>
+                <td class="py-4 px-6 text-slate-500">✕ No budget planning</td>
               </tr>
               <tr>
                 <td class="py-4 px-6 font-medium text-white">Pre-Trip Simulation & Experience Score</td>
-                <td class="py-4 px-6 bg-emerald-500/10 border-x border-emerald-500/20 text-emerald-300 font-bold">✓ Walk, Transit & Score Preview</td>
+                <td class="py-4 px-6 bg-violet-500/10 border-x border-violet-500/20 text-amber-300 font-bold">✓ Walk, Transit & Score Preview</td>
                 <td class="py-4 px-6 text-slate-500">✕ Not available</td>
                 <td class="py-4 px-6 text-slate-500">✕ Not available</td>
                 <td class="py-4 px-6 text-slate-500">✕ Not available</td>
               </tr>
               <tr>
-                <td class="py-4 px-6 font-medium text-white">Real-Time Adaptive Re-Planning</td>
-                <td class="py-4 px-6 bg-emerald-500/10 border-x border-emerald-500/20 text-emerald-300 font-bold">✓ Live Delay & Weather Companion</td>
+                <td class="py-4 px-6 font-medium text-white">Adaptive Travel Companion (Delays/Weather)</td>
+                <td class="py-4 px-6 bg-violet-500/10 border-x border-violet-500/20 text-amber-300 font-bold">✓ Real-Time Dynamic Re-Planning</td>
                 <td class="py-4 px-6 text-slate-500">✕ Manual rebooking</td>
                 <td class="py-4 px-6 text-slate-500">✕ Static search</td>
-                <td class="py-4 px-6 text-amber-300/80">~ Traffic rerouting only</td>
+                <td class="py-4 px-6 text-slate-400">~ Traffic rerouting only</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-white">Pace & Interest-Driven Personalization</td>
+                <td class="py-4 px-6 bg-violet-500/10 border-x border-violet-500/20 text-amber-300 font-bold">✓ Tailored Student Travel Style</td>
+                <td class="py-4 px-6 text-slate-500">✕ Generic listings</td>
+                <td class="py-4 px-6 text-slate-500">✕ Price/time sort</td>
+                <td class="py-4 px-6 text-slate-400">~ Basic POI suggestions</td>
               </tr>
             </tbody>
           </table>
@@ -835,58 +862,72 @@
     </div>
   </section>
 
-  <!-- 7. VALUE PROPOSITION & INVESTOR / EARLY ACCESS FOOTER CTA -->
+  <!-- 7. VALUE PROPOSITION & INVESTOR PITCH / CAMPUS BETA CTA -->
   <section id="investor-cta" class="py-20 border-t border-white/10 relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-emerald-500/30 shadow-2xl text-center">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase tracking-widest mb-4">
-          Core Value Proposition
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-violet-500/35 shadow-2xl text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-violet-500/20 text-violet-200 text-xs font-bold uppercase tracking-widest mb-4">
+          Our Value Proposition
         </span>
         <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
           “More destinations, less planning, smarter spending.”
         </h2>
         <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
-          Join us in building the intelligent operating system for the next generation of global travelers. Request our full Seed Pitch Deck or join the Campus Beta Waitlist.
+          Partner with us to redefine multi-destination travel for Gen-Z and university explorers. Request our Investment Pitch Deck or join the Campus Beta Waitlist.
         </p>
 
-        <!-- Interactive Dual-Role Form (Investor vs. Student Beta) -->
+        <!-- Interactive Investor / Student Beta Form -->
         <form id="pitch-contact-form" onsubmit="handlePitchForm(event)" class="max-w-xl mx-auto mt-8 space-y-4">
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900/90 border border-white/10">
-            <button type="button" id="role-investor" onclick="setFormRole('Investor')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 transition">
-              💼 I'm an Investor / Partner
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/90 border border-white/10">
+            <button type="button" id="role-investor" onclick="setFormRole('Investor')" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 text-white transition">
+              💼 Investor / Partner
             </button>
             <button type="button" id="role-student" onclick="setFormRole('Student')" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-              🎒 I'm a Student Traveler
+              🎒 Student / Erasmus Beta
             </button>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <input id="contact-email" type="email" required placeholder="Enter your work or university (.edu) email..." class="flex-1 rounded-2xl bg-slate-900/90 border border-white/15 px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
-            <button id="contact-submit-btn" type="submit" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-white text-slate-950 hover:bg-emerald-300 transition shrink-0 shadow-lg">
+            <input id="contact-email" type="email" required placeholder="Enter your fund or work email..." class="flex-1 rounded-2xl bg-slate-950/90 border border-white/15 px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400" />
+            <button id="contact-submit-btn" type="submit" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-white text-slate-950 hover:bg-amber-200 transition shrink-0 shadow-lg">
               Request Pitch Deck
             </button>
           </div>
           <p id="form-helper-text" class="text-xs text-slate-400">
-            Receive the full investor memo, financial projections, and live product walkthrough link.
+            Receive the full investment deck, market sizing breakdown, and founder walkthrough access.
           </p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Minimal Startup Footer -->
-  <footer class="border-t border-white/10 py-10 bg-slate-950">
+  <!-- Footer with Matching Brand Logo Icon on Left of Elsewhere -->
+  <footer class="border-t border-white/10 py-10 bg-[#050814]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2.5">
-        <div class="w-6 h-6 rounded-md bg-[#0F2342] border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="100" height="100" rx="22" fill="#0F2342"/>
-            <path d="M22 72C16 52 28 28 50 22C61 19 72 21 80 26" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
-            <path d="M79 44C82 59 73 76 56 81C44 84 32 81 25 75" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
-            <g transform="translate(83, 29) rotate(42)">
-              <path d="M0 -8L2.2 -2.2L8.5 0.5L8.5 2.4L2.2 1.2L2.2 5.8L4.5 7.4L4.5 8.8L0 7.7L-4.5 8.8L-4.5 7.4L-2.2 5.8L-2.2 1.2L-8.5 2.4L-8.5 0.5L-2.2 -2.2L0 -8Z" fill="#F8FAFC"/>
-            </g>
-            <path d="M50 26L56.5 43.5L74 50L56.5 56.5L50 74L43.5 56.5L26 50L43.5 43.5L50 26Z" fill="#F5B841"/>
+        <div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 border border-white/15 bg-[#111338]">
+          <svg class="w-full h-full block" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="footerBg" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E2563"/>
+                <stop offset="100%" stop-color="#2A164F"/>
+              </linearGradient>
+              <linearGradient id="footerPin" x1="60" y1="20" x2="60" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9D6BFF"/>
+                <stop offset="55%" stop-color="#C084FC"/>
+                <stop offset="100%" stop-color="#FDBA74"/>
+              </linearGradient>
+              <linearGradient id="footerSky" x1="60" y1="44" x2="60" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#818CF8"/>
+                <stop offset="65%" stop-color="#FDBA74"/>
+                <stop offset="100%" stop-color="#FEF08A"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#footerBg)"/>
+            <path d="M60 20C40.67 20 25 35.4 25 54.4C25 72.8 46.5 87.2 57.5 93.4C59.05 94.28 60.95 94.28 62.5 93.4C73.5 87.2 95 72.8 95 54.4C95 35.4 79.33 20 60 20Z" fill="url(#footerPin)"/>
+            <path d="M48 85.5V58C48 51.37 53.37 46 60 46C66.63 46 72 51.37 72 58V85.5C67.5 88.8 63.1 91.4 60 93C56.9 91.4 52.5 88.8 48 85.5Z" fill="url(#footerSky)"/>
+            <circle cx="60" cy="64" r="5.5" fill="#FEF9C3"/>
+            <path d="M58.5 72C60.5 73.5 62.5 75.5 61 78C59.5 80.5 53 82.5 53.5 86.5C54 90.5 63 93.5 60 99C57.5 103.5 44 106 34 107L26 98C36 95 47 92.5 48.5 88C50 83.5 45.5 81.5 48.5 78C51 75 56 73.5 58.5 72Z" fill="#FDE68A"/>
           </svg>
         </div>
         <span class="font-display font-extrabold text-base text-white">Elsewhere</span>
@@ -894,48 +935,33 @@
         <span>Less Planning. More Living.</span>
       </div>
       <div>
-        © 2026 Elsewhere Travel Technologies. Built for Gen-Z & University Explorers.
+        © 2026 Elsewhere Travel Technologies. All rights reserved.
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Application Logic -->
+  <!-- Interactive JavaScript -->
   <script>
     // --- 1. HERO CARD INTERACTIVE LEG PREVIEW ---
     const heroLegs = [
       {
-        title: "Leg 1: Istanbul (IST) → Vienna (VIE)",
-        badge: "Direct Flight • 2h 15m",
-        desc: "AI selected early-morning student fare (€68) + direct S7 airport rail (€4.40), saving 3.5 hours vs. layover alternatives and unlocking full afternoon museum entry.",
-        spend: "€185",
-        walk: "7.4 km/day",
+        title: "Leg 1: Istanbul → Vienna (Days 1–3)",
+        desc: "Early-morning direct flight + S7 city rail unlocks full afternoon access to MuseumsQuartier & Belvedere with zero layover fatigue.",
+        walk: "7.4 km",
         eff: "96%",
         score: 94
       },
       {
-        title: "Leg 2: Vienna → Prague (RegioJet Rail)",
-        badge: "High-Speed Rail • 4h 05m",
-        desc: "Scenic direct train (€19 student youth ticket) with seat reservation included. Hostel checked in near Old Town Square; evening local jazz & street food crawl curated.",
-        spend: "€165",
-        walk: "8.2 km/day",
+        title: "Leg 2: Vienna → Prague (Days 4–6)",
+        desc: "Direct RegioJet rail (€19 student fare) with reserved seating. Timed for Old Town Square check-in and evening local music & food crawl.",
+        walk: "8.1 km",
         eff: "95%",
         score: 95
       },
       {
-        title: "Leg 3: Prague → Berlin (EuroCity Express)",
-        badge: "Direct Train • 4h 15m",
-        desc: "Borderless rail connection (€24) along the Elbe river valley. Timed for afternoon arrival at East Side Gallery + discounted student museum pass.",
-        spend: "€175",
-        walk: "7.9 km/day",
-        eff: "93%",
-        score: 94
-      },
-      {
-        title: "Leg 4: Berlin (BER) → Istanbul (IST)",
-        badge: "Return Flight • 2h 50m",
-        desc: "Evening return flight maximizes final day in Berlin. Total 9-day multi-country journey completed €60 under student budget cap.",
-        spend: "€115",
-        walk: "6.5 km/day",
+        title: "Leg 3: Prague → Berlin (Days 7–9)",
+        desc: "Scenic Elbe valley express connection (€22) into Berlin Hbf. Maximizes East Side Gallery, Kreuzberg food markets, and student museum passes.",
+        walk: "7.9 km",
         eff: "94%",
         score: 94
       }
@@ -943,56 +969,43 @@
 
     function selectHeroLeg(index) {
       const leg = heroLegs[index];
-      const detailEl = document.getElementById('hero-leg-detail');
-      const scoreEl = document.getElementById('hero-score-val');
       const buttons = document.querySelectorAll('.hero-leg-btn');
-
       buttons.forEach((btn, idx) => {
         if (idx === index) {
-          btn.className = "hero-leg-btn active-leg p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-left transition";
+          btn.className = "hero-leg-btn p-3 rounded-2xl bg-violet-500/20 border border-violet-400/60 text-left transition";
         } else {
-          btn.className = "hero-leg-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition";
+          btn.className = "hero-leg-btn p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-white/25 text-left transition";
         }
       });
 
-      scoreEl.innerHTML = `${leg.score}<span class="text-xs text-slate-400 font-normal">/100</span>`;
-      detailEl.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-cyan-300">${leg.title}</span>
-          <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-medium">${leg.badge}</span>
+      document.getElementById('hero-score-val').innerHTML = `${leg.score}<span class="text-xs text-slate-400 font-normal">/100</span>`;
+      document.getElementById('hero-score-bar').style.width = `${leg.score}%`;
+      document.getElementById('hero-leg-detail').innerHTML = `
+        <div>
+          <div class="text-xs font-bold text-amber-300">${leg.title}</div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${leg.desc}</p>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">${leg.desc}</p>
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <div class="p-2.5 rounded-xl bg-white/5">
-            <div class="text-[10px] text-slate-400">Est. Leg Spend</div>
-            <div class="font-bold text-sm text-white">${leg.spend}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-white/5">
-            <div class="text-[10px] text-slate-400">Daily Walk</div>
-            <div class="font-bold text-sm text-cyan-300">${leg.walk}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-white/5">
-            <div class="text-[10px] text-slate-400">Transit Efficiency</div>
-            <div class="font-bold text-sm text-emerald-400">${leg.eff}</div>
-          </div>
+        <div class="flex items-center justify-between pt-3 mt-3 border-t border-white/10 text-[11px]">
+          <span class="text-slate-400">Daily Walk: <strong class="text-white">${leg.walk}</strong></span>
+          <span class="text-emerald-400 font-semibold">Transit Score: ${leg.eff}</span>
         </div>
       `;
     }
 
-    // --- 2. LIVE TRIP PLANNER & SIMULATOR ENGINE ---
+    // --- 2. LIVE TRIP SIMULATOR & ADAPTIVE COMPANION ---
     let currentPace = 'Balanced';
     let disruptionActive = false;
 
     const routeDatabase = {
       Istanbul: {
         short: [
-          { city: "Sofia", country: "Bulgaria", transit: "Night Bus / Flight • 1h 20m", highlight: "Alexander Nevsky Cathedral & Vitosha Blvd cafes", indoorAlt: "National Art Gallery & Underground Roman Serdica Ruins" },
-          { city: "Belgrade", country: "Serbia", transit: "Direct Hop • 1h 10m", highlight: "Kalemegdan Fortress sunset & Skadarlija bohemian quarter", indoorAlt: "Nikola Tesla Museum & Covered Market Food Tasting" }
+          { city: "Sofia", country: "Bulgaria", transit: "Direct Hop • 1h 20m", highlight: "Alexander Nevsky Cathedral & Vitosha Blvd cafes", indoorAlt: "National Art Gallery & Underground Roman Serdica Ruins" },
+          { city: "Belgrade", country: "Serbia", transit: "Direct Flight • 1h 10m", highlight: "Kalemegdan Fortress sunset & Skadarlija bohemian quarter", indoorAlt: "Nikola Tesla Museum & Covered Market Food Tasting" }
         ],
         medium: [
           { city: "Budapest", country: "Hungary", transit: "Budget Flight • 1h 55m", highlight: "Buda Castle, Széchenyi Thermal Baths & Ruin Bars", indoorAlt: "Hungarian National Museum & Covered Great Market Hall" },
           { city: "Vienna", country: "Austria", transit: "Railjet Train • 2h 40m", highlight: "Belvedere Palace, MuseumsQuartier & student coffeehouses", indoorAlt: "Kunsthistorisches Museum & Historic Café Central" },
-          { city: "Prague", country: "Czechia", transit: "RegioJet Rail • 4h 05m", highlight: "Charles Bridge dawn walk, Old Town & local microbreweries", indoorAlt: "Prague Castle Indoor Interiors & Clementinum Library" }
+          { city: "Prague", country: "Czechia", transit: "RegioJet Rail • 4h 05m", highlight: "Charles Bridge dawn walk, Old Town & microbreweries", indoorAlt: "Prague Castle Indoor Interiors & Clementinum Library" }
         ],
         long: [
           { city: "Budapest", country: "Hungary", transit: "Budget Flight • 1h 55m", highlight: "Danube river cruise, Ruin Bars & thermal spas", indoorAlt: "Parliament Guided Interior & Thermal Spa Pavilions" },
@@ -1042,7 +1055,7 @@
         ],
         medium: [
           { city: "Kraków", country: "Poland", transit: "PKP Pendolino • 2h 20m", highlight: "Main Square, Kazimierz nightlife & pierogi tasting", indoorAlt: "Wieliczka Salt Mine Underground & Czartoryski Museum" },
-          { city: "Prague", country: "Czechia", transit: "Night/Express Rail • 6h 30m", highlight: "Charles Bridge, Petřín Hill & craft beer halls", indoorAlt: "National Gallery Prague & Kafka Museum" },
+          { city: "Prague", country: "Czechia", transit: "Express Rail • 6h 30m", highlight: "Charles Bridge, Petřín Hill & craft beer halls", indoorAlt: "National Gallery Prague & Kafka Museum" },
           { city: "Berlin", country: "Germany", transit: "EuroCity Rail • 4h 15m", highlight: "Brandenburg Gate, Kreuzberg & Berlin Wall memorial", indoorAlt: "DDR Museum & Bode Museum" }
         ],
         long: [
@@ -1058,7 +1071,7 @@
       currentPace = pace;
       document.querySelectorAll('.pace-btn').forEach(btn => {
         if (btn.dataset.pace === pace) {
-          btn.className = "pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-500/20 border border-emerald-400 text-emerald-300 transition";
+          btn.className = "pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-violet-500/25 border border-violet-400 text-violet-200 transition";
         } else {
           btn.className = "pace-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition";
         }
@@ -1069,12 +1082,12 @@
     function toggleInterest(btn) {
       const activeBtns = document.querySelectorAll('.interest-btn.active');
       if (btn.classList.contains('active') && activeBtns.length === 1) {
-        showToast("Keep at least one interest selected for AI personalization.", "info");
+        showToast("Keep at least one personal interest selected.", "info");
         return;
       }
       btn.classList.toggle('active');
       if (btn.classList.contains('active')) {
-        btn.className = "interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 border border-cyan-400 text-cyan-200 transition";
+        btn.className = "interest-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 border border-amber-400 text-amber-200 transition";
       } else {
         btn.className = "interest-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 transition";
       }
@@ -1087,15 +1100,15 @@
       const banner = document.getElementById('adaptive-banner');
 
       if (disruptionActive) {
-        btn.textContent = "Restore Normal Weather";
-        btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition shadow-lg shadow-emerald-500/25";
+        btn.textContent = "Restore Normal Plan";
+        btn.className = "px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-500 to-amber-500 text-white transition shadow-lg";
         banner.classList.remove('hidden');
-        showToast("Adaptive Companion activated: Re-routing around rain & rail delay!", "warning");
+        showToast("Adaptive Travel Companion re-routed around delay & rain!", "warning");
       } else {
         btn.textContent = "Simulate Disruption";
-        btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 transition";
+        btn.className = "px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition";
         banner.classList.add('hidden');
-        showToast("Original sunny-weather itinerary restored.", "success");
+        showToast("Original itinerary restored.", "success");
       }
       generateItinerary();
     }
@@ -1108,12 +1121,10 @@
       document.getElementById('budget-display').textContent = `€${budget.toLocaleString()}`;
       document.getElementById('days-display').textContent = `${days} Days`;
 
-      // Gather selected interests
       const interests = Array.from(document.querySelectorAll('.interest-btn.active')).map(b => b.dataset.interest);
 
-      // Determine route tier based on duration & pace
       let tier = 'medium';
-      if (days <= 5 || (days <= 6 && currentPace === 'Chill')) {
+      if (days <= 5 || (days <= 6 && currentPace === 'Relaxed')) {
         tier = 'short';
       } else if (days >= 10 || (days >= 8 && currentPace === 'Fast-Paced')) {
         tier = 'long';
@@ -1125,12 +1136,10 @@
       document.getElementById('sim-route-subtitle').textContent =
         `${stops.length} Destinations • ${currentPace} Pace • Tailored for ${interests.slice(0, 3).join(', ')}`;
 
-      // Calculate simulated costs
       const baseDailyCost = currentPace === 'Fast-Paced' ? 68 : currentPace === 'Balanced' ? 58 : 50;
       const transitBase = stops.length * 48;
       let estimatedTotal = Math.round(days * baseDailyCost + transitBase);
 
-      // Adjust cost to demonstrate smart optimization relative to budget
       if (estimatedTotal > budget) {
         estimatedTotal = Math.max(260, budget - 15);
       }
@@ -1139,59 +1148,49 @@
       document.getElementById('kpi-cost').textContent = `€${estimatedTotal}`;
       document.getElementById('kpi-savings').textContent = `€${savings} buffer saved`;
 
-      // Walk & Transit metrics
       const walkKm = currentPace === 'Fast-Paced' ? '9.6 km' : currentPace === 'Balanced' ? '7.8 km' : '5.4 km';
       const transitHrs = (stops.length * 3.1).toFixed(1) + ' hrs';
       const activityCount = days * (currentPace === 'Fast-Paced' ? 3 : 2);
 
-      document.getElementById('kpi-walk').textContent = disruptionActive ? '4.2 km (Sheltered)' : walkKm;
+      document.getElementById('kpi-walk').textContent = disruptionActive ? '4.1 km (Indoor)' : walkKm;
       document.getElementById('kpi-transit').textContent = transitHrs;
       document.getElementById('kpi-activities').textContent = `${activityCount} Stops`;
 
-      // Experience Score calculation
       let score = 88 + Math.min(6, interests.length * 2) + (savings >= 25 ? 2 : 0);
       if (currentPace === 'Balanced') score += 2;
-      if (disruptionActive) score = Math.max(91, score - 1); // Adaptive AI preserves high score!
+      if (disruptionActive) score = Math.max(91, score - 1);
       score = Math.min(99, score);
 
       document.getElementById('sim-score').textContent = score;
       document.getElementById('sim-score-badge').textContent = disruptionActive ? "AI Re-Optimized" : "Optimal Match";
 
-      // Cost Breakdown ratios
-      const tPct = 32;
-      const sPct = 39;
-      const fPct = 29;
-      document.getElementById('bar-transport').style.width = `${tPct}%`;
-      document.getElementById('bar-stay').style.width = `${sPct}%`;
-      document.getElementById('bar-food').style.width = `${fPct}%`;
       document.getElementById('breakdown-legend').textContent =
-        `Transport €${Math.round(estimatedTotal * 0.32)} • Stay €${Math.round(estimatedTotal * 0.39)} • Food/Fun €${Math.round(estimatedTotal * 0.29)}`;
+        `Transport €${Math.round(estimatedTotal * 0.32)} • Stay €${Math.round(estimatedTotal * 0.39)} • Activities €${Math.round(estimatedTotal * 0.29)}`;
 
-      // Render stop cards
       const daysPerStop = Math.max(1, Math.floor(days / stops.length));
       const stopsHtml = stops.map((stop, idx) => {
         const startDay = idx * daysPerStop + 1;
         const endDay = idx === stops.length - 1 ? days : (idx + 1) * daysPerStop;
         const activePlan = disruptionActive ? stop.indoorAlt : stop.highlight;
         const statusTag = disruptionActive
-          ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 font-semibold">⚡ Indoor & Express Re-routed</span>`
-          : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 font-medium">${stop.transit}</span>`;
+          ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">⚡ Sheltered & Re-routed</span>`
+          : `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 font-medium">${stop.transit}</span>`;
 
         return `
-          <div class="p-4 rounded-2xl bg-slate-900/80 border ${disruptionActive ? 'border-orange-500/30' : 'border-white/10'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+          <div class="p-4 rounded-2xl bg-slate-950/75 border ${disruptionActive ? 'border-amber-400/35' : 'border-white/10'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Days ${startDay}–${endDay}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-violet-500/25 text-violet-200">Days ${startDay}–${endDay}</span>
                 <span class="font-display font-bold text-base text-white">${stop.city}, ${stop.country}</span>
                 ${statusTag}
               </div>
               <p class="text-xs text-slate-300">
-                <strong class="text-slate-200">${disruptionActive ? 'Adaptive Plan:' : 'Curated Highlights:'}</strong> ${activePlan}
+                <strong class="text-slate-200">${disruptionActive ? 'Adaptive Schedule:' : 'Simulated Activities:'}</strong> ${activePlan}
               </p>
             </div>
             <div class="text-left sm:text-right shrink-0">
               <div class="text-[10px] uppercase tracking-wider text-slate-400">Est. Stop Cost</div>
-              <div class="font-display font-bold text-sm text-emerald-400">€${Math.round(estimatedTotal / stops.length)}</div>
+              <div class="font-display font-bold text-sm text-amber-300">€${Math.round(estimatedTotal / stops.length)}</div>
             </div>
           </div>
         `;
@@ -1200,7 +1199,7 @@
       document.getElementById('sim-stops-container').innerHTML = stopsHtml;
     }
 
-    // --- 3. INVESTOR / BETA FORM HANDLER ---
+    // --- 3. INVESTOR / CAMPUS BETA FORM ---
     let formRole = 'Investor';
 
     function setFormRole(role) {
@@ -1212,17 +1211,17 @@
       const input = document.getElementById('contact-email');
 
       if (role === 'Investor') {
-        invBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 transition";
+        invBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 text-white transition";
         stuBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
         submitBtn.textContent = "Request Pitch Deck";
         input.placeholder = "Enter your fund or work email...";
-        helper.textContent = "Receive the full Seed Pitch Deck, unit economics, and founder calendar link.";
+        helper.textContent = "Receive the full investment deck, market sizing breakdown, and founder walkthrough access.";
       } else {
-        stuBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 transition";
+        stuBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 text-white transition";
         invBtn.className = "py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition";
         submitBtn.textContent = "Join Erasmus Beta";
         input.placeholder = "Enter your university (.edu / .ac) email...";
-        helper.textContent = "Get early access to AI multi-city trip simulations and zero-fee student route planning.";
+        helper.textContent = "Get early access to AI multi-destination route simulations and adaptive student travel planning.";
       }
     }
 
@@ -1233,18 +1232,18 @@
       if (!email) return;
 
       if (formRole === 'Investor') {
-        showToast(`Pitch Deck & Data Room link dispatched to ${email}!`, "success");
+        showToast(`Investment Pitch Deck & Walkthrough sent to ${email}!`, "success");
       } else {
-        showToast(`Welcome aboard! Campus Beta invite reserved for ${email}.`, "success");
+        showToast(`Campus Beta spot reserved for ${email}!`, "success");
       }
       emailInput.value = '';
     }
 
-    // --- 4. CUSTOM TOAST MESSAGE SYSTEM (NO alert()) ---
+    // --- 4. CUSTOM TOAST NOTIFICATION ---
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      const borderColor = type === 'warning' ? 'border-orange-400/60' : 'border-emerald-400/60';
+      const borderColor = type === 'warning' ? 'border-amber-400/60' : 'border-violet-400/60';
       const icon = type === 'warning' ? '⚡' : '✓';
 
       toast.className = `pointer-events-auto glass-panel ${borderColor} border px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm text-white flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
@@ -1261,7 +1260,6 @@
       }, 3600);
     }
 
-    // Initialize default simulation on load
     window.addEventListener('DOMContentLoaded', () => {
       generateItinerary();
     });
